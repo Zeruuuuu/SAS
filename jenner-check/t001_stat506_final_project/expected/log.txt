@@ -1,0 +1,280 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data ATP;
+5          infile datalines dsd truncover;
+6          length best_of 8 tourney_id $ 12 tourney_name $ 30 match_num 8 round $ 8 score $ 40 surface $ 8
+7                 winner_name $ 40 winner_hand $ 1 winner_ioc $ 3 winner_age 8 winner_ht 8
+8                 loser_name $ 40 loser_age 8 loser_ht 8;
+9          input best_of tourney_id tourney_name match_num round score surface winner_name winner_hand winner_ioc
+10               winner_age winner_ht loser_name loser_age loser_ht;
+11         datalines;
+39         ;
+40         run;
+NOTE: DATA WORK.ATP
+
+NOTE: Processing inline DATALINES (27 lines)
+
+NOTE: The data set WORK.ATP has 27 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41
+42         proc contents data = ATP varnum;   /* 1b */
+43         run;
+NOTE: PROC CONTENTS data=WORK.ATP
+
+44
+45         proc print data = ATP (obs = 10); /* 3a 3c */
+46         var round score surface match_num winner_name; /* 3b */
+47         where winner_name like "%Federer"; /* 3d */
+48         format round $4. match_num 3.; /* 3e */
+49         run;
+WARNING: Apparent invocation of macro FEDERER not resolved.
+NOTE: PROC PRINT data=WORK.ATP
+
+NOTE: PROC PRINT completed: 3 observations printed, 5 variables
+
+NOTE: There were 3 observations read from the data set WORK.ATP.
+      WHERE winner_name like '%Federer';
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+50
+51         data ATP_new;
+52         set ATP; /* 5a */
+53         length older_better $ 3; /* 5e */
+54         keep loser_name loser_age match_num winner_age winner_name winner_ht
+55         loser_ht score set_num older_better; /* 5c */
+56         where best_of = 5 & surface = "Grass" & winner_age is not null
+57         & loser_age is not null & winner_ht is not null & loser_ht is not null; /* 5b */
+58         format winner_age loser_age 2.; /* 5d */
+59         if countw(score," ") >= 3 then set_num = countw(score," "); /* 5f */
+60         if winner_age > loser_age then older_better = "Yes";
+61         else older_better = "No";
+62         if set_num in (3,4,5);
+63         run;
+NOTE: DATA WORK.ATP_NEW
+
+
+NOTE: There were 10 observations read from the data set WORK.ATP.
+      WHERE (best_of=5) and (surface='Grass') and winner_age is not null and loser_age is not null and winner_ht is not 
+      null and loser_ht is not null;
+NOTE: The data set WORK.ATP_NEW has 10 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+64
+65         proc print data = ATP_new (obs = 5); run;
+NOTE: PROC PRINT data=WORK.ATP_NEW
+
+NOTE: PROC PRINT completed: 5 observations printed, 10 variables
+
+NOTE: There were 5 observations read from the data set WORK.ATP_NEW.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+66
+67
+68         data ATP_1;
+69         set ATP;
+70         length local_winner $ 5;
+71         length Right_hand $ 5;
+72         if winner_hand = 'R' then Right_hand = 'True'; /* 6a */
+73         else Right_hand = 'False';
+74         if tourney_name = 'Australian Chps.' & winner_ioc = 'AUS' then local_winner = 'True';/* 6b */
+75         else if tourney_name = 'Australian Chps.'& winner_ioc ne 'AUS' then local_winner = 'False';
+76         if winner_age < 25 then do; /* 6c */
+77         winner_group = 'young age';
+78         winner_future = 'bright';
+79         end;
+80
+81
+82         proc print data = ATP_1 (obs = 10);
+NOTE: DATA WORK.ATP_1
+
+
+NOTE: There were 27 observations read from the data set WORK.ATP.
+NOTE: The data set WORK.ATP_1 has 27 observations and 19 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+83         var winner_group winner_future local_winner Right_hand;
+84         where tourney_name = 'Australian Chps.' & winner_age < 25;
+85         run;
+NOTE: PROC PRINT data=WORK.ATP_1
+
+NOTE: PROC PRINT completed: 9 observations printed, 4 variables
+
+NOTE: There were 9 observations read from the data set WORK.ATP_1.
+      WHERE (tourney_name='Australian Chps.') and (winner_age<25);
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+86
+87
+88
+89         %let A = ATP information; /* 7d */
+90         %let B = player and set information; /* 7d */
+91         title "&A";/* 7a */
+92         title2 "&B";/* 7b */
+93         footnote "ATP players with age and set number";/* 7c */
+94         proc print data = ATP_new (obs =10) label; /* 7e */
+95         var set_num older_better;
+96         label set_num = "Number of sets player win the game" older_better = "Older player win the game";
+97         run;
+NOTE: PROC PRINT data=WORK.ATP_NEW
+
+NOTE: PROC PRINT completed: 10 observations printed, 2 variables
+
+NOTE: There were 10 observations read from the data set WORK.ATP_NEW.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+98         title; /* 7f */
+99         footnote; /* 7f */
+100
+101        proc freq data = ATP_new order = freq; /* 8a */
+102        tables winner_age;
+103        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+104        proc freq data = ATP_new order = freq; /* 8b */
+105        tables winner_age*set_num / nocol norow nopercent;
+106        format winner_age 2.;
+107        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+108
+109        proc sql;
+110        create table ATP_sql as /* 12a */
+111        select loser_name, winner_name, score, older_better, set_num
+112        from ATP_new
+113        where older_better = "Yes" /* 12b */
+114        order by set_num, winner_name desc; /* 12c */
+115        quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.ATP_SQL created, with 5 rows and 5 columns.
+NOTE: PROC SQL statement used.
+116
+117        proc print data = ATP_sql (obs = 10); run;
+NOTE: PROC PRINT data=WORK.ATP_SQL
+
+NOTE: PROC PRINT completed: 5 observations printed, 5 variables
+
+NOTE: There were 5 observations read from the data set WORK.ATP_SQL.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+118
+119        proc sort data = ATP out = ATP1; /* 15d */
+120        by tourney_id;
+121        run;
+NOTE: PROC SORT data=WORK.ATP
+
+NOTE: There were 27 observations read from the data set WORK.ATP.
+NOTE: The data set WORK.ATP1 has 27 observations and 15 variables.
+NOTE: PROC SORT statement used.
+122
+123        data ATP_sum;
+124        set ATP1;
+125        by tourney_id;
+126        keep matches accumulated_matches ;
+127        retain matches; /* 15a */
+128        if first.tourney_id = 1 then do; /* 15c */
+129        matches = 0;
+130        accumulated_matches = 0;
+131        end;
+132        matches = matches+1;
+133        accumulated_matches+matches; /* 15b */
+134        run;
+NOTE: DATA WORK.ATP_SUM
+
+
+NOTE: There were 27 observations read from the data set WORK.ATP1.
+NOTE: The data set WORK.ATP_SUM has 27 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+135        proc print data = ATP_sum (obs = 10); run;
+NOTE: PROC PRINT data=WORK.ATP_SUM
+
+NOTE: PROC PRINT completed: 10 observations printed, 2 variables
+
+NOTE: There were 10 observations read from the data set WORK.ATP_SUM.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+136
+137        data ATP_mod;
+138        set ATP_new;
+139        Lastname = scan(winner_name,-1); /* 18c */
+140        First_set = substr(score,1,3); /* 18a */
+141        winner_name = propcase(winner_name); /* 18d */
+142        loser_name = lowcase(loser_name); /* 18e */
+143        Namelength = length(winner_name); /* 18b */
+144        if older_better = 'Yes' then Age_name = cats(winner_name, ',',
+145        round(winner_age,1),',', 'older wins'); /* 18f */
+146        else Age_name = cats(winner_name, ',', round(winner_age,1),
+147        ',', 'younger wins');
+148        run;
+NOTE: DATA WORK.ATP_MOD
+
+
+NOTE: There were 10 observations read from the data set WORK.ATP_NEW.
+NOTE: The data set WORK.ATP_MOD has 10 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+149
+150        proc print data = ATP_mod(obs = 10); run;
+NOTE: PROC PRINT data=WORK.ATP_MOD
+
+NOTE: PROC PRINT completed: 10 observations printed, 14 variables
+
+NOTE: There were 10 observations read from the data set WORK.ATP_MOD.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+151
+152        data ATP;
+153        set ATP;
+154        if countw(score," ") >= 3 then set_num = countw(score," ");
+155        run;
+NOTE: DATA WORK.ATP
+
+
+NOTE: There were 27 observations read from the data set WORK.ATP.
+NOTE: The data set WORK.ATP has 27 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+156
+157        libname pg2 base '.';
+NOTE: Library PG2 assigned path=..
+158        proc format library = pg2.hwformats; /* 22c */
+159        value game 3 = 'Quick Game'  /* 22b */
+160        	  	   4 = 'Median Game'
+161        	  	   5 = 'Long Game';
+162        value $field "Grass", "Hard" = "Fast"  /* 22a */
+163        	   		 "Carpet", "Clay" = "Slow";
+164        run;
+NOTE: PROC FORMAT library=PG2
+
+NOTE: FORMAT game defined (3 ranges).
+NOTE: FORMAT $field defined (4 ranges).
+165
+166        options fmtsearch = (pg2.hwformats);
+NOTE: Option FMTSEARCH changed to PG2.HWFORMATS.
+167        proc freq data = ATP;  /* 22d */
+168        tables surface set_num;
+169        format surface $field. set_num game.;
+170        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+171
+172
+173
+174
