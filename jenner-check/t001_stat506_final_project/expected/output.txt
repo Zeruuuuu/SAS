@@ -1,0 +1,222 @@
+                                                   The Jenner System             03:54 Wednesday, December 2, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.ATP               Observations          27
+                          Member Type          DATA                   Variables             15
+                          Engine               PARQUET                Indexes               0
+                          Created              12/02/2026 03:54:11    Deleted Observations  0
+                          Last Modified        12/02/2026 03:54:11    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+ Filename           /tmp/work/r_8fa329970976439899ccf14154fa22c3/work/1d230a17-6e36-49b8-988d-fa5663488cd9/atp.parquet
+ Release Created    1.5.132
+ Host Created       LINUX
+ Inode Number       10643030
+ Access Permission  rw-r--r--
+ File Size (bytes)  12199
+
+
+                                              Variables in Creation Order
+
+                                            #    Variable        Type    Len
+
+                                            1    best_of         Num       8
+                                            2    tourney_id      Char     12
+                                            3    tourney_name    Char     30
+                                            4    match_num       Num       8
+                                            5    round           Char      8
+                                            6    score           Char     40
+                                            7    surface         Char      8
+                                            8    winner_name     Char     40
+                                            9    winner_hand     Char      1
+                                           10    winner_ioc      Char      3
+                                           11    winner_age      Num       8
+                                           12    winner_ht       Num       8
+                                           13    loser_name      Char     40
+                                           14    loser_age       Num       8
+                                           15    loser_ht        Num       8
+
+                                                   The Jenner System             03:54 Wednesday, December 2, 2026     2
+
+                                                                       match_
+                          Obs    round    score             surface      num     winner_name
+
+                           11    R32      6-2 6-2            Hard         14     Roger Federer
+                           12    R16      6-1 7-6(5)         Hard         23     Roger Federer
+                           13    R32      7-6(1) 3-6 6-3     Hard          1     Roger Federer
+
+                                                   The Jenner System             03:54 Wednesday, December 2, 2026     3
+
+        match_                                            winner_ winner_                 loser_ loser_ older_ set_
+    Obs   num  score                    winner_name         age      ht   loser_name        age    ht   better  num
+
+     1     86  6-7(4) 6-1 7-6(4) 7-6(4) Guillermo Canas      30     185   Max Mirnyi        30     196   No      4
+     2    109  8-6 6-1 6-4              Francois Jauffret    30     180   Erik Van Dillen   21     183   Yes     3
+     3     55  7-5 6-2 6-4              Peter Mcnamara       25     185   Brian Gottfried   29     183   No      3
+     4      1  7-5 6-2 2-6 9-7          John Lloyd           24     178   Peter Feigl       27     183   No      4
+     5     88  6-1 3-6 6-4 6-1          Derrick Rostagno     25     185   Jeremy Bates      28     180   No      4
+
+                                                   The Jenner System             03:54 Wednesday, December 2, 2026     4
+
+                                           winner_      winner_    local_    Right_
+                                    Obs    group        future     winner     hand
+
+                                      1    young age    bright     False     False
+                                      2    young age    bright     True      True
+                                      4    young age    bright     True      True
+                                      5    young age    bright     True      True
+                                      6    young age    bright     True      True
+                                      7    young age    bright     True      True
+                                      8    young age    bright     True      True
+                                      9    young age    bright     True      True
+                                     10    young age    bright     True      True
+
+                                                    ATP information              03:54 Wednesday, December 2, 2026     5
+                                               player and set information
+
+                                                       Number
+                                                         of
+                                                        sets     Older
+                                                       player    player
+                                                         win      win
+                                                         the      the
+                                                Obs     game      game
+
+                                                  1       4       No
+                                                  2       3       Yes
+                                                  3       3       No
+                                                  4       4       No
+                                                  5       4       No
+                                                  6       3       Yes
+                                                  7       4       No
+                                                  8       3       Yes
+                                                  9       5       Yes
+                                                 10       3       Yes
+
+
+                                          ATP players with age and set number
+                                                   The Jenner System             03:54 Wednesday, December 2, 2026     6
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            winner_age    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                                    25           2       20.00             2        20.00
+                                    30           2       20.00             4        40.00
+                                    19           1       10.00             5        50.00
+                                    24           1       10.00             6        60.00
+                                    27           1       10.00             7        70.00
+                                    29           1       10.00             8        80.00
+                                    33           1       10.00             9        90.00
+                                    35           1       10.00            10       100.00
+                                                   The Jenner System             03:54 Wednesday, December 2, 2026     7
+
+                                                   The FREQ Procedure
+
+                                             Table of winner_age by set_num
+
+                                      winner_age     set_num
+
+                                      Frequency|       3|       4|       5|  Total
+                                      ---------+--------+--------+--------+
+                                            25 |      1 |      1 |      0 |      2
+                                      ---------+--------+--------+--------+
+                                            30 |      1 |      1 |      0 |      2
+                                      ---------+--------+--------+--------+
+                                            19 |      0 |      1 |      0 |      1
+                                      ---------+--------+--------+--------+
+                                            24 |      0 |      1 |      0 |      1
+                                      ---------+--------+--------+--------+
+                                            27 |      1 |      0 |      0 |      1
+                                      ---------+--------+--------+--------+
+                                            29 |      0 |      0 |      1 |      1
+                                      ---------+--------+--------+--------+
+                                            33 |      1 |      0 |      0 |      1
+                                      ---------+--------+--------+--------+
+                                            35 |      1 |      0 |      0 |      1
+                                      ---------+--------+--------+--------+
+                                      Total           5        4        1       10
+
+                                                   The Jenner System             03:54 Wednesday, December 2, 2026     8
+
+                                                                                          older_    set_
+                Obs    loser_name         winner_name           score                     better     num
+
+                 1     Erik Van Dillen    Marty Riessen         7-6 7-6 6-3                Yes        3
+                 2     Fernando Roese     Kevin Curren          6-3 6-3 6-1                Yes        3
+                 3     Erik Van Dillen    Francois Jauffret     8-6 6-1 6-4                Yes        3
+                 4     Mark Petchey       Cedric Pioline        6-1 6-4 6-2                Yes        3
+                 5     Albert Portas      Davide Sanguinetti    6-3 3-6 6-3 6-7(5) 7-5     Yes        5
+
+                                                   The Jenner System             03:54 Wednesday, December 2, 2026     9
+
+                                                               accumulated_
+                                             Obs    matches       matches
+
+                                               1        1            1
+                                               2        2            3
+                                               3        3            6
+                                               4        4           10
+                                               5        5           15
+                                               6        6           21
+                                               7        7           28
+                                               8        8           36
+                                               9        9           45
+                                              10       10           55
+
+                                                   The Jenner System             03:54 Wednesday, December 2, 2026    10
+
+          match_                                                      winner_    winner_                       loser_
+   Obs      num     score                       winner_name             age         ht      loser_name           age
+
+     1       86     6-7(4) 6-1 7-6(4) 7-6(4)    Guillermo Canas          30        185      max mirnyi           30
+     2      109     8-6 6-1 6-4                 Francois Jauffret        30        180      erik van dillen      21
+     3       55     7-5 6-2 6-4                 Peter Mcnamara           25        185      brian gottfried      29
+     4        1     7-5 6-2 2-6 9-7             John Lloyd               24        178      peter feigl          27
+     5       88     6-1 3-6 6-4 6-1             Derrick Rostagno         25        185      jeremy bates         28
+     6       68     6-1 6-4 6-2                 Cedric Pioline           27        188      mark petchey         26
+     7      246     7-6 3-6 6-2 6-2             John Frawley             19        173      matt anger           21
+     8       22     6-3 6-3 6-1                 Kevin Curren             33        185      fernando roese       26
+     9       20     6-3 3-6 6-3 6-7(5) 7-5      Davide Sanguinetti       29        188      albert portas        28
+    10       43     7-6 7-6 6-3                 Marty Riessen            35        185      erik van dillen      26
+
+          loser_    older_    set_                   First_
+   Obs      ht      better     num    Lastname        set      Namelength    Age_name
+
+     1      196      No         4     Canas           6-7          15        Guillermo Canas,30,younger wins
+     2      183      Yes        3     Jauffret        8-6          17        Francois Jauffret,30,older wins
+     3      183      No         3     Mcnamara        7-5          14        Peter Mcnamara,25,younger wins
+     4      183      No         4     Lloyd           7-5          10        John Lloyd,24,younger wins
+     5      180      No         4     Rostagno        6-1          16        Derrick Rostagno,25,younger wins
+     6      183      Yes        3     Pioline         6-1          14        Cedric Pioline,27,older wins
+     7      188      No         4     Frawley         7-6          12        John Frawley,19,younger wins
+     8      190      Yes        3     Curren          6-3          12        Kevin Curren,33,older wins
+     9      188      Yes        5     Sanguinetti     6-3          18        Davide Sanguinetti,29,older wins
+    10      183      Yes        3     Riessen         7-6          13        Marty Riessen,35,older wins
+
+                                                   The Jenner System             03:54 Wednesday, December 2, 2026    11
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              surface    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              Fast             27      100.00            27       100.00
+
+                                                                    Cumulative    Cumulative
+                            set_num        Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Quick Game           11       44.00            11        44.00
+                            Median Game           9       36.00            20        80.00
+                            Long Game             3       12.00            23        92.00
+                                      6           2        8.00            25       100.00
+
+                                                 Frequency Missing = 2
